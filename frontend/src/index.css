@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 50%, #f3f0ff 100%);
+    min-height: 100vh;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  /* ─── Glass Cards ─────────────────────────── */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-lg border border-white/60 rounded-2xl;
+    box-shadow: 0 4px 24px -4px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+
+  .glass-card-dark {
+    @apply bg-slate-900/80 backdrop-blur-lg border border-slate-700/40 rounded-2xl;
+    box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ─── Buttons ─────────────────────────────── */
+  .premium-btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white transition-all duration-200 select-none border-0 cursor-pointer;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  }
+
+  .premium-btn:hover:not(:disabled) {
+    @apply -translate-y-0.5;
+    background: linear-gradient(135deg, #4f46e5, #4338ca);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+  }
+
+  .premium-btn:active:not(:disabled) {
+    @apply translate-y-0;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+  }
+
+  .premium-btn:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all duration-200 cursor-pointer border-0 bg-transparent;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-white border-0 cursor-pointer transition-all duration-200;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  }
+
+  /* ─── Form Inputs ──────────────────────────── */
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 text-sm transition-all duration-200;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .input-field:focus {
+    @apply outline-none border-indigo-400;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12), 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .input-group {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .input-label {
+    @apply text-sm font-semibold text-slate-700 tracking-tight;
+  }
+
+  /* ─── Status Badges ───────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-100 text-emerald-700;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-100 text-amber-700;
+  }
+
+  .badge-error {
+    @apply badge bg-red-100 text-red-700;
+  }
+
+  .badge-info {
+    @apply badge bg-blue-100 text-blue-700;
+  }
+
+  /* ─── Slot Grid ──────────────────────────── */
+  .slot-available {
+    @apply p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-sm font-semibold cursor-pointer transition-all duration-150;
+  }
+
+  .slot-available:hover {
+    @apply border-indigo-300 shadow-md -translate-y-0.5;
+  }
+
+  .slot-selected {
+    @apply p-3 rounded-xl border-2 border-indigo-500 bg-indigo-600 text-white text-sm font-semibold cursor-pointer scale-105 shadow-lg;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+  }
+
+  .slot-booked {
+    @apply p-3 rounded-xl border-2 border-slate-100 bg-slate-50 text-slate-400 text-sm font-semibold cursor-not-allowed opacity-60;
+  }
+
+  /* ─── Stat Cards ─────────────────────────── */
+  .stat-card {
+    @apply glass-card p-6 flex items-center gap-4;
+  }
+
+  .stat-icon {
+    @apply flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-white;
+  }
+
+  /* ─── Table ──────────────────────────────── */
+  .data-table {
+    @apply w-full text-left border-collapse;
+  }
+
+  .data-table thead tr {
+    @apply bg-slate-50;
+  }
+
+  .data-table thead th {
+    @apply px-6 py-3.5 text-xs font-bold text-slate-500 uppercase tracking-wider;
+  }
+
+  .data-table tbody tr {
+    @apply border-t border-slate-100 hover:bg-slate-50/70 transition-colors;
+  }
+
+  .data-table tbody td {
+    @apply px-6 py-4 text-sm text-slate-700;
+  }
+
+  /* ─── Sidebar ────────────────────────────── */
+  .sidebar-card {
+    @apply glass-card p-6 space-y-6;
+  }
+
+  .sidebar-section-title {
+    @apply flex items-center gap-2 text-sm font-bold text-slate-700 mb-4;
+  }
+
+  /* ─── Alerts ──────────────────────────────── */
+  .alert-success {
+    @apply flex items-center gap-3 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800 text-sm font-medium;
+  }
+
+  .alert-error {
+    @apply flex items-center gap-3 p-4 rounded-xl bg-red-50 border border-red-100 text-red-800 text-sm font-medium;
+  }
+
+  /* ─── Scroll ─────────────────────────────── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+
+  /* ─── Page Layout ────────────────────────── */
+  .page-wrapper {
+    @apply max-w-7xl mx-auto pb-12;
+  }
+
+  .page-header {
+    @apply mb-8 px-2;
+  }
+
+  .page-title {
+    @apply text-3xl font-bold text-slate-900 tracking-tight;
+  }
+
+  .page-subtitle {
+    @apply mt-1 text-slate-500 text-sm;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+}
