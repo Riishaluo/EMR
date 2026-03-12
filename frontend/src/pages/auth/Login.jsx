@@ -8,8 +8,18 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { login } = useAuth();
+  const { user, login } = useAuth();
   const navigate = useNavigate();
+
+  React.useEffect(() => {
+    if (user) {
+      if (user.role === 'SUPER_ADMIN') navigate('/admin', { replace: true });
+      else if (user.role === 'DOCTOR') navigate('/doctor', { replace: true });
+      else navigate('/receptionist', { replace: true });
+    }
+  }, [user, navigate]);
+
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -56,18 +66,6 @@ const Login = () => {
           </p>
 
           {/* Feature badges */}
-          <div className="space-y-3">
-            {[
-              { icon: <Shield size={16} />, text: 'Secure JWT-based authentication' },
-              { icon: <Heart size={16} />, text: 'Real-time appointment scheduling' },
-              { icon: <Activity size={16} />, text: 'Role-based access control' },
-            ].map((f, i) => (
-              <div key={i} className="flex items-center gap-3 text-indigo-200 text-sm">
-                <div className="bg-white/10 p-1.5 rounded-lg text-indigo-300">{f.icon}</div>
-                {f.text}
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Bottom credits */}

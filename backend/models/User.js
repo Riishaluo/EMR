@@ -9,7 +9,6 @@ const userSchema = new mongoose.Schema({
   email: {
     type: String,
     required: true,
-    unique: true,
     lowercase: true
   },
   password: {
@@ -25,14 +24,19 @@ const userSchema = new mongoose.Schema({
   timestamps: true
 });
 
+// Compound unique index for email + role
+userSchema.index({ email: 1, role: 1 }, { unique: true });
+
+
 // Hash password before saving
-userSchema.pre('save', async function(next) {
+userSchema.pre('save', async function() {
   if (!this.isModified('password')) {
-    next();
+    return;
   }
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);
 });
+
 
 // Match password
 userSchema.methods.matchPassword = async function(enteredPassword) {

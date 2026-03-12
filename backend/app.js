@@ -12,6 +12,8 @@ const doctorRoutes = require('./routes/doctor.routes');
 const appointmentRoutes = require('./routes/appointment.routes');
 const patientRoutes = require('./routes/patient.routes');
 const statsRoutes = require('./routes/stats.routes');
+const receptionistRoutes = require('./routes/receptionist.routes');
+
 
 dotenv.config();
 
@@ -36,6 +38,8 @@ app.use('/api/doctors', doctorRoutes);
 app.use('/api/appointments', appointmentRoutes);
 app.use('/api/patients', patientRoutes);
 app.use('/api/stats', statsRoutes);
+app.use('/api/receptionists', receptionistRoutes);
+
 
 // Root route
 app.get('/', (req, res) => {

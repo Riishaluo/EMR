@@ -37,11 +37,12 @@ const createDoctor = async (req, res) => {
 
   try {
     const User = require('../models/User');
-    const userExists = await User.findOne({ email });
+    const userExists = await User.findOne({ email, role: 'DOCTOR' });
 
     if (userExists) {
-      return res.status(400).json({ message: 'User already exists' });
+      return res.status(400).json({ message: 'User with this email already exists as a Doctor' });
     }
+
 
     const user = await User.create({
       name,

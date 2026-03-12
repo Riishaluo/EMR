@@ -6,9 +6,23 @@ const { generateAccessToken, generateRefreshToken } = require('../config/jwt');
 const login = async (req, res) => {
   const { email, password } = req.body;
 
-  const user = await User.findOne({ email });
+  // Find all users with this email (multiple roles allowed)
+  const users = await User.find({ email });
 
-  if (user && (await user.matchPassword(password))) {
+  if (users.length === 0) {
+    return res.status(401).json({ message: 'Invalid email or password' });
+  }
+
+  // Find the user whose password matches
+  let user;
+  for (const u of users) {
+    if (await u.matchPassword(password)) {
+      user = u;
+      break;
+    }
+  }
+
+  if (user) {
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
 
@@ -34,6 +48,7 @@ const login = async (req, res) => {
     res.status(401).json({ message: 'Invalid email or password' });
   }
 };
+
 
 
 const refresh = async (req, res) => {

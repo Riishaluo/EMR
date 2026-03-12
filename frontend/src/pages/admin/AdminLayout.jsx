@@ -10,7 +10,9 @@ import {
 const NAV = [
   { to: '/admin', label: 'Dashboard', icon: <LayoutDashboard size={18} />, end: true },
   { to: '/admin/manage-doctors', label: 'Manage Doctors', icon: <Stethoscope size={18} /> },
+  { to: '/admin/manage-receptionists', label: 'Manage Receptionists', icon: <LayoutDashboard size={18} /> },
 ];
+
 
 const AdminLayout = ({ children }) => {
   const { user, logout } = useAuth();

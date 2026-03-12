@@ -5,7 +5,9 @@ import ProtectedRoute from './routes/ProtectedRoute';
 import Login from './pages/auth/Login';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import ManageDoctors from './pages/admin/ManageDoctors';
+import ManageReceptionists from './pages/admin/ManageReceptionists';
 import Scheduler from './pages/receptionist/Scheduler';
+
 import DoctorDashboard from './pages/doctor/DoctorDashboard';
 
 const AppContent = () => {
@@ -29,6 +31,13 @@ const AppContent = () => {
             <ManageDoctors />
           </ProtectedRoute>
         } />
+        
+        <Route path="/admin/manage-receptionists" element={
+          <ProtectedRoute allowedRoles={['SUPER_ADMIN']}>
+            <ManageReceptionists />
+          </ProtectedRoute>
+        } />
+
         
         <Route path="/doctor" element={
           <ProtectedRoute allowedRoles={['DOCTOR']}>
